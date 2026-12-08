@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="RamirezPabloFloricolaMAUI.CajaDetallePage"
+    Title="Detalle de caja"
+    BackgroundColor="#F7F4F5">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16,15"
+                             Spacing="14">
+
+            <Border BackgroundColor="#822C4B"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="18">
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="DETALLE DE CAJA"
+                           TextColor="White"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+
+                    <Label x:Name="EstadoLabel"
+                           Text="Estado: Armando"
+                           TextColor="#F5DCE5"
+                           FontSize="16"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="White"
+                    Stroke="#E8DCE0"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="15">
+
+                <VerticalStackLayout Spacing="9">
+
+                    <Label Text="Información de la caja"
+                           FontSize="19"
+                           FontAttributes="Bold"
+                           TextColor="#63253D"/>
+
+                    <Label Text="ID"
+                           TextColor="#63253D"/>
+
+                    <Entry x:Name="IdEntry"
+                           IsReadOnly="True"
+                           TextColor="#342B30"/>
+
+                    <Label Text="Cliente"
+                           TextColor="#63253D"/>
+
+                    <Entry x:Name="ClienteEntry"
+                           Placeholder="Nombre del cliente"
+                           TextColor="#342B30"/>
+
+                    <Label Text="Tipo de caja"
+                           TextColor="#63253D"/>
+
+                    <Picker x:Name="TipoCajaPicker"
+                            Title="Seleccione QB o HB"
+                            TextColor="#342B30">
+                        <Picker.Items>
+                            <x:String>QB</x:String>
+                            <x:String>HB</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Label Text="Código de etiqueta"
+                           TextColor="#63253D"/>
+
+                    <Entry x:Name="CodigoEntry"
+                           Placeholder="Código único de etiqueta"
+                           TextColor="#342B30"/>
+
+                    <Label x:Name="FechaCierreLabel"
+                           Text="Fecha de cierre: Sin cerrar"
+                           TextColor="#75636B"
+                           FontSize="13"/>
+
+                    <Label x:Name="MotivoLabel"
+                           Text=""
+                           TextColor="#75636B"
+                           FontSize="13"/>
+
+                    <Button x:Name="cmdGuardar"
+                            Text="Actualizar datos de la caja"
+                            BackgroundColor="#B77937"
+                            TextColor="White"
+                            CornerRadius="12"
+                            Clicked="cmdGuardar_Clicked"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="White"
+                    Stroke="#E8DCE0"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="15">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Resumen de empaque"
+                           FontSize="19"
+                           FontAttributes="Bold"
+                           TextColor="#63253D"/>
+
+                    <Grid ColumnDefinitions="*,*"
+                          RowDefinitions="Auto,Auto,Auto"
+                          RowSpacing="12"
+                          ColumnSpacing="10">
+
+                        <VerticalStackLayout Grid.Row="0"
+                                             Grid.Column="0">
+                            <Label Text="Bonches registrados"
+                                   FontSize="12"
+                                   TextColor="#75636B"/>
+                            <Label x:Name="TotalBonchesLabel"
+                                   Text="0"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   TextColor="#822C4B"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Row="0"
+                                             Grid.Column="1">
+                            <Label Text="Bonches aceptados"
+                                   FontSize="12"
+                                   TextColor="#75636B"/>
+                            <Label x:Name="AceptadosLabel"
+                                   Text="0"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   TextColor="#536F60"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Row="1"
+                                             Grid.Column="0">
+                            <Label Text="Bonches rechazados"
+                                   FontSize="12"
+                                   TextColor="#75636B"/>
+                            <Label x:Name="RechazadosLabel"
+                                   Text="0"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   TextColor="#B74855"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Row="1"
+                                             Grid.Column="1">
+                            <Label Text="Tallos aceptados"
+                                   FontSize="12"
+                                   TextColor="#75636B"/>
+                            <Label x:Name="TotalTallosLabel"
+                                   Text="0"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   TextColor="#63253D"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Row="2"
+                                             Grid.ColumnSpan="2">
+                            <Label Text="Variedades distintas aceptadas"
+                                   FontSize="12"
+                                   TextColor="#75636B"/>
+                            <Label x:Name="VariedadesLabel"
+                                   Text="0"
+                                   FontSize="24"
+                                   FontAttributes="Bold"
+                                   TextColor="#63253D"/>
+                        </VerticalStackLayout>
+
+                    </Grid>
+
+                    <Label x:Name="LimiteLabel"
+                           Text="Capacidad: 0 / 4"
+                           TextColor="#63253D"
+                           FontAttributes="Bold"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Border BackgroundColor="White"
+                    Stroke="#E8DCE0"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="12">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Bonches de la caja"
+                           FontSize="19"
+                           FontAttributes="Bold"
+                           TextColor="#63253D"/>
+
+                    <Label Text="Selecciona un bonche para consultar o editar sus datos."
+                           FontSize="13"
+                           TextColor="#75636B"/>
+
+                    <CollectionView x:Name="BonchesCollectionView"
+                                    HeightRequest="240"
+                                    SelectionMode="Single"
+                                    SelectionChanged="BonchesCollectionView_SelectionChanged">
+
+                        <CollectionView.EmptyView>
+                            <Label Text="Todavía no hay bonches registrados."
+                                   TextColor="#75636B"
+                                   HorizontalOptions="Center"
+                                   Margin="0,25"/>
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Border BackgroundColor="#FAF0F3"
+                                        Stroke="#E8DCE0"
+                                        StrokeShape="RoundRectangle 12"
+                                        Padding="12"
+                                        Margin="0,4">
+
+                                    <VerticalStackLayout Spacing="5">
+
+                                        <Label Text="{Binding VariedadNombre}"
+                                               FontSize="17"
+                                               FontAttributes="Bold"
+                                               TextColor="#63253D"/>
+
+                                        <Label Text="{Binding Bloque, StringFormat='Bloque: {0}'}"
+                                               FontSize="13"
+                                               TextColor="#342B30"/>
+
+                                        <Label Text="{Binding Cosechador, StringFormat='Cosechador: {0}'}"
+                                               FontSize="13"
+                                               TextColor="#75636B"/>
+
+                                        <Grid ColumnDefinitions="*,*"
+                                              ColumnSpacing="8">
+                                            <Label Text="{Binding LongitudCm, StringFormat='Longitud: {0} cm'}"
+                                                   FontSize="13"
+                                                   TextColor="#75636B"/>
+
+                                            <Label Grid.Column="1"
+                                                   Text="{Binding Tallos, StringFormat='Tallos: {0}'}"
+                                                   FontSize="13"
+                                                   TextColor="#75636B"/>
+                                        </Grid>
+
+                                        <Label Text="{Binding EstadoBonche}"
+                                               FontAttributes="Bold"
+                                               FontSize="13"
+                                               TextColor="#822C4B"/>
+
+                                        <Label Text="{Binding CausaRechazo}"
+                                               FontSize="12"
+                                               TextColor="#B74855"/>
+
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+
+                    </CollectionView>
+
+                    <Button x:Name="cmdNuevoBonche"
+                            Text="Registrar nuevo bonche"
+                            BackgroundColor="#822C4B"
+                            TextColor="White"
+                            CornerRadius="12"
+                            Clicked="cmdNuevoBonche_Clicked"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*"
+                  ColumnSpacing="10">
+
+                <Button x:Name="cmdCerrar"
+                        Grid.Column="0"
+                        Text="Cerrar caja"
+                        BackgroundColor="#536F60"
+                        TextColor="White"
+                        CornerRadius="12"
+                        Clicked="cmdCerrar_Clicked"/>
+
+                <Button x:Name="cmdReabrir"
+                        Grid.Column="1"
+                        Text="Reabrir caja"
+                        BackgroundColor="#B77937"
+                        TextColor="White"
+                        CornerRadius="12"
+                        Clicked="cmdReabrir_Clicked"/>
+
+            </Grid>
+
+            <Button Text="Volver a cajas"
+                    BackgroundColor="#6D6870"
+                    TextColor="White"
+                    CornerRadius="12"
+                    Clicked="cmdVolver_Clicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

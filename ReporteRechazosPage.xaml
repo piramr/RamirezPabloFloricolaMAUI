@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="RamirezPabloFloricolaMAUI.ReporteRechazosPage"
+    Title="Reporte de rechazos"
+    BackgroundColor="#F7F4F5">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto"
+          Padding="16,15"
+          RowSpacing="12">
+
+        <Border Grid.Row="0"
+                BackgroundColor="#822C4B"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 18"
+                Padding="18">
+
+            <VerticalStackLayout Spacing="6">
+
+                <Label Text="REPORTE DE RECHAZOS"
+                       TextColor="White"
+                       FontSize="23"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"/>
+
+                <Label Text="Control de calidad de rosas"
+                       TextColor="#F5DCE5"
+                       FontSize="14"
+                       HorizontalOptions="Center"/>
+
+            </VerticalStackLayout>
+
+        </Border>
+
+        <Border Grid.Row="1"
+                BackgroundColor="White"
+                Stroke="#E8DCE0"
+                StrokeShape="RoundRectangle 16"
+                Padding="15">
+
+            <VerticalStackLayout Spacing="10">
+
+                <Label Text="Resumen de rechazos"
+                       FontSize="19"
+                       FontAttributes="Bold"
+                       TextColor="#63253D"/>
+
+                <Grid ColumnDefinitions="*,*"
+                      ColumnSpacing="10">
+
+                    <VerticalStackLayout Grid.Column="0"
+                                         Spacing="4">
+
+                        <Label Text="Bonches rechazados"
+                               FontSize="13"
+                               TextColor="#75636B"/>
+
+                        <Label x:Name="TotalRechazosLabel"
+                               Text="0"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="#B74855"/>
+
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1"
+                                         Spacing="4">
+
+                        <Label Text="Cajas con rechazos"
+                               FontSize="13"
+                               TextColor="#75636B"/>
+
+                        <Label x:Name="CajasAfectadasLabel"
+                               Text="0"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="#822C4B"/>
+
+                    </VerticalStackLayout>
+
+                </Grid>
+
+                <Button Text="Actualizar reporte"
+                        BackgroundColor="#536F60"
+                        TextColor="White"
+                        CornerRadius="12"
+                        Clicked="cmdActualizar_Clicked"/>
+
+            </VerticalStackLayout>
+
+        </Border>
+
+        <Border Grid.Row="2"
+                BackgroundColor="White"
+                Stroke="#E8DCE0"
+                StrokeShape="RoundRectangle 16"
+                Padding="12">
+
+            <Grid RowDefinitions="Auto,*"
+                  RowSpacing="10">
+
+                <Label Text="Bonches rechazados"
+                       FontSize="19"
+                       FontAttributes="Bold"
+                       TextColor="#63253D"/>
+
+                <CollectionView Grid.Row="1"
+                                x:Name="RechazosCollectionView"
+                                SelectionMode="None">
+
+                    <CollectionView.EmptyView>
+
+                        <VerticalStackLayout Spacing="8"
+                                             Padding="10,30">
+
+                            <Label Text="No hay bonches rechazados."
+                                   FontSize="15"
+                                   TextColor="#75636B"
+                                   HorizontalOptions="Center"/>
+
+                            <Label Text="Los rechazos aparecerán aquí cuando se registren."
+                                   FontSize="13"
+                                   TextColor="#75636B"
+                                   HorizontalTextAlignment="Center"/>
+
+                        </VerticalStackLayout>
+
+                    </CollectionView.EmptyView>
+
+                    <CollectionView.ItemTemplate>
+
+                        <DataTemplate>
+
+                            <Border BackgroundColor="#FAF0F3"
+                                    Stroke="#E8DCE0"
+                                    StrokeShape="RoundRectangle 12"
+                                    Padding="13"
+                                    Margin="0,4">
+
+                                <VerticalStackLayout Spacing="7">
+
+                                    <Label Text="{Binding VariedadNombre}"
+                                           FontSize="18"
+                                           FontAttributes="Bold"
+                                           TextColor="#63253D"/>
+
+                                    <Label Text="{Binding CodigoEtiqueta, StringFormat='Caja: {0}'}"
+                                           FontSize="14"
+                                           FontAttributes="Bold"
+                                           TextColor="#342B30"/>
+
+                                    <Label Text="{Binding Cliente, StringFormat='Cliente: {0}'}"
+                                           FontSize="13"
+                                           TextColor="#75636B"/>
+
+                                    <Grid ColumnDefinitions="*,*"
+                                          ColumnSpacing="8">
+
+                                        <Label Grid.Column="0"
+                                               Text="{Binding Bloque, StringFormat='Bloque: {0}'}"
+                                               FontSize="13"
+                                               TextColor="#75636B"/>
+
+                                        <Label Grid.Column="1"
+                                               Text="{Binding LongitudCm, StringFormat='Longitud: {0} cm'}"
+                                               FontSize="13"
+                                               TextColor="#75636B"/>
+
+                                    </Grid>
+
+                                    <Label Text="{Binding Cosechador, StringFormat='Cosechador: {0}'}"
+                                           FontSize="13"
+                                           TextColor="#75636B"/>
+
+                                    <Label Text="CAUSA DEL RECHAZO"
+                                           FontSize="12"
+                                           FontAttributes="Bold"
+                                           TextColor="#B74855"/>
+
+                                    <Label Text="{Binding CausaRechazo}"
+                                           FontSize="14"
+                                           TextColor="#342B30"
+                                           LineBreakMode="WordWrap"/>
+
+                                </VerticalStackLayout>
+
+                            </Border>
+
+                        </DataTemplate>
+
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+
+            </Grid>
+
+        </Border>
+
+        <Button Grid.Row="3"
+                Text="Volver a cajas"
+                BackgroundColor="#536F60"
+                TextColor="White"
+                CornerRadius="12"
+                HeightRequest="48"
+                Clicked="cmdVolver_Clicked"/>
+
+    </Grid>
+
+</ContentPage>

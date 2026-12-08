@@ -1,0 +1,181 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="RamirezPabloFloricolaMAUI.MainPage"
+    Title="Cajas de Rosas"
+    BackgroundColor="#F7F4F5">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto"
+          RowSpacing="12"
+          Padding="16,15">
+
+        <Border Grid.Row="0"
+                BackgroundColor="#822C4B"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 18"
+                Padding="18">
+
+            <VerticalStackLayout Spacing="5">
+
+                <Label Text="FINCA FLORÍCOLA - PABLO RAMÍREZ"
+                       TextColor="White"
+                       FontSize="25"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"/>
+
+                <Label Text="Control de empaque de rosas"
+                       TextColor="#F5DCE5"
+                       FontSize="14"
+                       HorizontalOptions="Center"/>
+
+            </VerticalStackLayout>
+        </Border>
+
+        <Border Grid.Row="1"
+                BackgroundColor="White"
+                Stroke="#E8DCE0"
+                StrokeShape="RoundRectangle 16"
+                Padding="14">
+
+            <VerticalStackLayout Spacing="8">
+
+                <Label Text="Registrar nueva caja"
+                       FontSize="19"
+                       FontAttributes="Bold"
+                       TextColor="#63253D"/>
+
+                <Entry x:Name="ClienteEntry"
+                       Placeholder="Nombre del cliente"
+                       TextColor="#342B30"/>
+
+                <Label Text="Tipo de caja"
+                       TextColor="#63253D"
+                       FontAttributes="Bold"/>
+
+                <Picker x:Name="TipoCajaPicker"
+                        Title="Seleccione QB o HB"
+                        TextColor="#342B30">
+                    <Picker.Items>
+                        <x:String>QB</x:String>
+                        <x:String>HB</x:String>
+                    </Picker.Items>
+                </Picker>
+
+                <Entry x:Name="CodigoEntry"
+                       Placeholder="Código de etiqueta"
+                       TextColor="#342B30"/>
+
+                <Button Text="Registrar caja"
+                        BackgroundColor="#822C4B"
+                        TextColor="White"
+                        CornerRadius="12"
+                        Clicked="cmdCrearCaja_Clicked"/>
+
+            </VerticalStackLayout>
+        </Border>
+
+        <Border Grid.Row="2"
+                BackgroundColor="White"
+                Stroke="#E8DCE0"
+                StrokeShape="RoundRectangle 16"
+                Padding="12">
+
+            <Grid RowDefinitions="Auto,*"
+                  RowSpacing="10">
+
+                <Grid ColumnDefinitions="*,Auto">
+
+                    <Label Text="Cajas registradas"
+                           FontSize="19"
+                           FontAttributes="Bold"
+                           TextColor="#63253D"
+                           VerticalOptions="Center"/>
+
+                    <Button Grid.Column="1"
+                            Text="Actualizar"
+                            BackgroundColor="#EAD7DE"
+                            TextColor="#63253D"
+                            CornerRadius="10"
+                            Clicked="cmdLeerCajas_Clicked"/>
+
+                </Grid>
+
+                <CollectionView Grid.Row="1"
+                                x:Name="CajasCollectionView"
+                                SelectionMode="Single"
+                                SelectionChanged="CajasCollectionView_SelectionChanged">
+
+                    <CollectionView.EmptyView>
+                        <Label Text="Todavía no hay cajas registradas."
+                               TextColor="#75636B"
+                               HorizontalOptions="Center"
+                               Margin="0,25"/>
+                    </CollectionView.EmptyView>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+
+                            <Border BackgroundColor="#FAF0F3"
+                                    Stroke="#E8DCE0"
+                                    StrokeShape="RoundRectangle 12"
+                                    Padding="12"
+                                    Margin="0,4">
+
+                                <VerticalStackLayout Spacing="5">
+
+                                    <Label Text="{Binding CodigoEtiqueta}"
+                                           FontSize="17"
+                                           FontAttributes="Bold"
+                                           TextColor="#63253D"/>
+
+                                    <Label Text="{Binding Cliente}"
+                                           FontSize="14"
+                                           TextColor="#342B30"/>
+
+                                    <HorizontalStackLayout Spacing="12">
+
+                                        <Label Text="{Binding TipoCaja, StringFormat='Tipo: {0}'}"
+                                               FontSize="13"
+                                               TextColor="#75636B"/>
+
+                                        <Label Text="{Binding Estado, StringFormat='Estado: {0}'}"
+                                               FontSize="13"
+                                               TextColor="#75636B"/>
+
+                                    </HorizontalStackLayout>
+
+                                </VerticalStackLayout>
+                            </Border>
+
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="3"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="10">
+
+            <Button Grid.Column="0"
+                    Text="Variedades"
+                    BackgroundColor="#536F60"
+                    TextColor="White"
+                    CornerRadius="12"
+                    Clicked="cmdVariedades_Clicked"/>
+
+            <Button Grid.Column="1"
+                    Text="Reporte de rechazos"
+                    BackgroundColor="#536F60"
+                    TextColor="White"
+                    FontSize="13"
+                    CornerRadius="12"
+                    Clicked="cmdReporte_Clicked"/>
+
+        </Grid>
+
+    </Grid>
+</ContentPage>

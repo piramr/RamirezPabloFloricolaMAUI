@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="RamirezPabloFloricolaMAUI.BonchePage"
+    Title="Registro de bonches"
+    BackgroundColor="#F7F4F5">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16,15"
+                             Spacing="14">
+
+            <Border BackgroundColor="#822C4B"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="18">
+
+                <VerticalStackLayout Spacing="6">
+
+                    <Label x:Name="TituloLabel"
+                           Text="REGISTRAR BONCHE"
+                           TextColor="White"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+
+                    <Label x:Name="CajaLabel"
+                           Text="Caja"
+                           TextColor="#F5DCE5"
+                           FontSize="14"
+                           HorizontalOptions="Center"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <Border BackgroundColor="White"
+                    Stroke="#E8DCE0"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="15">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="Información del bonche"
+                           FontSize="19"
+                           FontAttributes="Bold"
+                           TextColor="#63253D"/>
+
+                    <Label Text="ID del bonche"
+                           TextColor="#63253D"/>
+
+                    <Entry x:Name="IdEntry"
+                           Placeholder="Automático"
+                           IsReadOnly="True"
+                           TextColor="#342B30"/>
+
+                    <Label Text="Variedad de rosa"
+                           TextColor="#63253D"/>
+
+                    <Picker x:Name="VariedadPicker"
+                            Title="Seleccione una variedad"
+                            ItemDisplayBinding="{Binding Nombre}"
+                            SelectedIndexChanged="VariedadPicker_SelectedIndexChanged"
+                            TextColor="#342B30"/>
+
+                    <Label x:Name="RangoLabel"
+                           Text="Seleccione una variedad para ver su rango."
+                           FontSize="13"
+                           TextColor="#75636B"/>
+
+                    <Label Text="Bloque de cosecha"
+                           TextColor="#63253D"/>
+
+                    <Entry x:Name="BloqueEntry"
+                           Placeholder="Ejemplo: B-03"
+                           TextColor="#342B30"/>
+
+                    <Label Text="Nombre del cosechador"
+                           TextColor="#63253D"/>
+
+                    <Entry x:Name="CosechadorEntry"
+                           Placeholder="Ingrese el nombre del cosechador"
+                           TextColor="#342B30"/>
+
+                    <Label Text="Longitud del bonche (cm)"
+                           TextColor="#63253D"/>
+
+                    <Entry x:Name="LongitudEntry"
+                           Placeholder="Ejemplo: 70"
+                           Keyboard="Numeric"
+                           TextChanged="LongitudEntry_TextChanged"
+                           TextColor="#342B30"/>
+
+                    <Label Text="Cantidad de tallos"
+                           TextColor="#63253D"/>
+
+                    <Entry x:Name="TallosEntry"
+                           Placeholder="Cálculo automático"
+                           IsReadOnly="True"
+                           TextColor="#342B30"/>
+
+                    <Label Text="Los tallos se calculan según la longitud."
+                           FontSize="12"
+                           TextColor="#75636B"/>
+
+                    <HorizontalStackLayout Spacing="10"
+                                           Margin="0,10,0,0">
+
+                        <CheckBox x:Name="RechazadoCheckBox"
+                                  Color="#B74855"
+                                  CheckedChanged="RechazadoCheckBox_CheckedChanged"/>
+
+                        <Label Text="Bonche rechazado"
+                               VerticalOptions="Center"
+                               TextColor="#63253D"
+                               FontAttributes="Bold"/>
+
+                    </HorizontalStackLayout>
+
+                    <VerticalStackLayout x:Name="CausaLayout"
+                                         IsVisible="False"
+                                         Spacing="7">
+
+                        <Label Text="Causa del rechazo"
+                               TextColor="#B74855"
+                               FontAttributes="Bold"/>
+
+                        <Editor x:Name="CausaEditor"
+                                Placeholder="Indique por qué fue rechazado el bonche"
+                                AutoSize="TextChanges"
+                                MinimumHeightRequest="90"
+                                TextColor="#342B30"/>
+
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <Border BackgroundColor="#F0E5E9"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="14">
+
+                <VerticalStackLayout Spacing="7">
+
+                    <Label Text="Reglas de empaque"
+                           FontAttributes="Bold"
+                           TextColor="#63253D"/>
+
+                    <Label Text="QB: máximo 4 bonches aceptados."
+                           FontSize="13"
+                           TextColor="#63253D"/>
+
+                    <Label Text="HB: máximo 8 bonches aceptados."
+                           FontSize="13"
+                           TextColor="#63253D"/>
+
+                    <Label Text="Los bonches rechazados no cuentan para el límite."
+                           FontSize="13"
+                           TextColor="#63253D"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <Button x:Name="cmdGuardar"
+                    Text="Guardar bonche"
+                    BackgroundColor="#822C4B"
+                    TextColor="White"
+                    CornerRadius="12"
+                    HeightRequest="50"
+                    Clicked="cmdGuardar_Clicked"/>
+
+            <Button x:Name="cmdEliminar"
+                    Text="Eliminar bonche"
+                    BackgroundColor="#B74855"
+                    TextColor="White"
+                    CornerRadius="12"
+                    IsVisible="False"
+                    Clicked="cmdEliminar_Clicked"/>
+
+            <Button Text="Volver a detalle de caja"
+                    BackgroundColor="#536F60"
+                    TextColor="White"
+                    CornerRadius="12"
+                    Clicked="cmdVolver_Clicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

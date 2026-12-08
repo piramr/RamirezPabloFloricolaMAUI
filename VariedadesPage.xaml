@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="RamirezPabloFloricolaMAUI.VariedadesPage"
+    Title="Variedades"
+    BackgroundColor="#F7F4F5">
+
+    <ScrollView>
+
+        <VerticalStackLayout Padding="16,15"
+                             Spacing="14">
+
+            <Border BackgroundColor="#822C4B"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="18">
+
+                <VerticalStackLayout Spacing="5">
+
+                    <Label Text="VARIEDADES DE ROSAS"
+                           TextColor="White"
+                           FontSize="23"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+
+                    <Label Text="Catálogo de variedades y longitudes"
+                           TextColor="#F5DCE5"
+                           FontSize="13"
+                           HorizontalOptions="Center"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <Border BackgroundColor="White"
+                    Stroke="#E8DCE0"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="15">
+
+                <VerticalStackLayout Spacing="9">
+
+                    <Label Text="Datos de la variedad"
+                           FontSize="19"
+                           FontAttributes="Bold"
+                           TextColor="#63253D"/>
+
+                    <Label Text="ID"
+                           TextColor="#63253D"/>
+
+                    <Entry x:Name="IdEntry"
+                           Placeholder="Automático"
+                           IsReadOnly="True"
+                           Keyboard="Numeric"
+                           TextColor="#342B30"/>
+
+                    <Label Text="Nombre"
+                           TextColor="#63253D"/>
+
+                    <Entry x:Name="NombreEntry"
+                           Placeholder="Ejemplo: Freedom"
+                           TextColor="#342B30"/>
+
+                    <Label Text="Color"
+                           TextColor="#63253D"/>
+
+                    <Entry x:Name="ColorEntry"
+                           Placeholder="Ejemplo: Rojo"
+                           TextColor="#342B30"/>
+
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="10">
+
+                        <VerticalStackLayout Grid.Column="0"
+                                             Spacing="5">
+
+                            <Label Text="Longitud mínima (cm)"
+                                   FontSize="13"
+                                   TextColor="#63253D"/>
+
+                            <Entry x:Name="MinimoEntry"
+                                   Placeholder="Ejemplo: 40"
+                                   Keyboard="Numeric"
+                                   TextColor="#342B30"/>
+
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="5">
+
+                            <Label Text="Longitud máxima (cm)"
+                                   FontSize="13"
+                                   TextColor="#63253D"/>
+
+                            <Entry x:Name="MaximoEntry"
+                                   Placeholder="Ejemplo: 90"
+                                   Keyboard="Numeric"
+                                   TextColor="#342B30"/>
+
+                        </VerticalStackLayout>
+
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*"
+                          RowDefinitions="Auto,Auto"
+                          ColumnSpacing="10"
+                          RowSpacing="10"
+                          Margin="0,10,0,0">
+
+                        <Button Grid.Row="0"
+                                Grid.Column="0"
+                                Text="Insertar"
+                                BackgroundColor="#822C4B"
+                                TextColor="White"
+                                CornerRadius="12"
+                                Clicked="cmdCrear_Clicked"/>
+
+                        <Button Grid.Row="0"
+                                Grid.Column="1"
+                                Text="Leer"
+                                BackgroundColor="#536F60"
+                                TextColor="White"
+                                CornerRadius="12"
+                                Clicked="cmdLeer_Clicked"/>
+
+                        <Button Grid.Row="1"
+                                Grid.Column="0"
+                                Text="Actualizar"
+                                BackgroundColor="#B77937"
+                                TextColor="White"
+                                CornerRadius="12"
+                                Clicked="cmdActualizar_Clicked"/>
+
+                        <Button Grid.Row="1"
+                                Grid.Column="1"
+                                Text="Borrar"
+                                BackgroundColor="#B74855"
+                                TextColor="White"
+                                CornerRadius="12"
+                                Clicked="cmdBorrar_Clicked"/>
+
+                    </Grid>
+
+                    <Button Text="Limpiar campos"
+                            BackgroundColor="#EAD7DE"
+                            TextColor="#63253D"
+                            CornerRadius="12"
+                            Clicked="cmdLimpiar_Clicked"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <Border BackgroundColor="White"
+                    Stroke="#E8DCE0"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="12">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Variedades registradas"
+                           FontSize="19"
+                           FontAttributes="Bold"
+                           TextColor="#63253D"/>
+
+                    <CollectionView x:Name="VariedadesCollectionView"
+                                    HeightRequest="300"
+                                    SelectionMode="Single"
+                                    SelectionChanged="VariedadesCollectionView_SelectionChanged">
+
+                        <CollectionView.EmptyView>
+
+                            <Label Text="No hay variedades registradas."
+                                   TextColor="#75636B"
+                                   HorizontalOptions="Center"
+                                   Margin="0,20"/>
+
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemTemplate>
+
+                            <DataTemplate>
+
+                                <Border BackgroundColor="#FAF0F3"
+                                        Stroke="#E8DCE0"
+                                        StrokeShape="RoundRectangle 12"
+                                        Padding="12"
+                                        Margin="0,4">
+
+                                    <VerticalStackLayout Spacing="4">
+
+                                        <Label Text="{Binding Nombre}"
+                                               FontSize="17"
+                                               FontAttributes="Bold"
+                                               TextColor="#63253D"/>
+
+                                        <Label Text="{Binding Color, StringFormat='Color: {0}'}"
+                                               FontSize="13"
+                                               TextColor="#75636B"/>
+
+                                        <HorizontalStackLayout Spacing="4">
+
+                                            <Label Text="{Binding LongitudMinCm, StringFormat='Desde {0} cm'}"
+                                                   FontSize="13"
+                                                   TextColor="#75636B"/>
+
+                                            <Label Text="hasta"
+                                                   FontSize="13"
+                                                   TextColor="#75636B"/>
+
+                                            <Label Text="{Binding LongitudMaxCm, StringFormat='{0} cm'}"
+                                                   FontSize="13"
+                                                   TextColor="#75636B"/>
+
+                                        </HorizontalStackLayout>
+
+                                    </VerticalStackLayout>
+
+                                </Border>
+
+                            </DataTemplate>
+
+                        </CollectionView.ItemTemplate>
+
+                    </CollectionView>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <Button Text="Volver a cajas"
+                    BackgroundColor="#536F60"
+                    TextColor="White"
+                    CornerRadius="12"
+                    HeightRequest="48"
+                    Clicked="cmdVolver_Clicked"/>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>
